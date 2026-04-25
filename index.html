@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Web Basico</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">SW</span>
+        <div>
+          <strong>Sistema Web</strong>
+          <small>Menu principal</small>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Menu principal">
+        <button class="menu-item active" type="button" data-view="hola">
+          <span>HOLA</span>
+        </button>
+        <button class="menu-item" type="button" data-view="contactos">
+          <span>CRUD de contactos</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="view active" id="view-hola">
+        <header class="page-header">
+          <p class="eyebrow">Primera opcion</p>
+          <h1>HOLA</h1>
+        </header>
+        <div class="message-box" role="status">HOLA MUNDO</div>
+      </section>
+
+      <section class="view" id="view-contactos">
+        <header class="page-header">
+          <p class="eyebrow">Administracion</p>
+          <h1>CRUD de contactos</h1>
+        </header>
+
+        <div class="workspace">
+          <form class="contact-form" id="contactForm">
+            <input type="hidden" id="contactId" />
+            <div class="form-grid">
+              <label>
+                Nombre
+                <input id="name" name="name" type="text" placeholder="Ej. Ana Torres" required />
+              </label>
+              <label>
+                Telefono
+                <input id="phone" name="phone" type="tel" placeholder="Ej. 0999999999" required />
+              </label>
+              <label>
+                Correo
+                <input id="email" name="email" type="email" placeholder="Ej. ana@email.com" required />
+              </label>
+              <label>
+                Direccion
+                <input id="address" name="address" type="text" placeholder="Ej. Quito, Ecuador" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn primary" type="submit" id="saveButton">Guardar contacto</button>
+              <button class="btn secondary" type="button" id="cancelButton" hidden>Cancelar edicion</button>
+            </div>
+          </form>
+
+          <div class="list-panel">
+            <div class="list-toolbar">
+              <h2>Contactos</h2>
+              <input id="search" type="search" placeholder="Buscar contacto" />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Telefono</th>
+                    <th>Correo</th>
+                    <th>Direccion</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="contactsTable"></tbody>
+              </table>
+              <p class="empty-state" id="emptyState">No hay contactos registrados.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
